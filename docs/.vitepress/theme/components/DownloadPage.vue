@@ -4,22 +4,35 @@
       <div class="download-hero__bg">
         <div class="download-hero__orb"></div>
       </div>
-      
+
       <div class="download-hero__content">
         <h1 class="download-hero__title reveal-up">{{ t('download.title') }}</h1>
-        
+
         <p class="download-hero__desc reveal-up">{{ t('download.desc') }}</p>
-        
+
+        <p v-if="!ockRelease" class="download-hero__meta reveal-up">{{ t("download.legacyNotice") }}</p>
+        <p v-else class="download-hero__meta reveal-up">{{ t('download.currentRelease') }} · v{{ ockRelease.version }}</p>
+        <div v-if="ockRelease" class="download-hero__actions reveal-up" data-testid="ock-release">
+          <a :href="withBase('/release/' + ockRelease.full.name)" class="download-btn">
+            <i class="bi bi-download"></i>
+            <span class="download-btn__label">{{ t('download.fullPackage') }}</span>
+          </a>
+          <a :href="withBase('/release/' + ockRelease.signed.name)" class="download-btn download-btn--github">
+            <i class="bi bi-file-earmark-zip"></i>
+            <span class="download-btn__label">{{ t('download.signedPackage') }}</span>
+          </a>
+          <a :href="withBase('/release/' + ockRelease.manual.name)" class="doc-link">{{ t('download.manualPackage') }}</a>
+        </div>
         <div class="download-hero__actions reveal-up">
-          <a href="https://1821783597.share.123pan.cn/123pan/FQvajv-Ch02H?pwd=tycn#" 
+          <a href="https://1821783597.share.123pan.cn/123pan/FQvajv-Ch02H?pwd=tycn#"
              target="_blank" rel="noopener noreferrer" class="download-btn">
             <i class="bi bi-cloud-arrow-down"></i>
             <div class="download-btn__text">
               <span class="download-btn__label">{{ t('download.cloudDrive') }}</span>
-              <span class="download-btn__size">v1.0.0 · Windows / macOS</span>
+              <span class="download-btn__size">Legacy release · Windows / macOS</span>
             </div>
           </a>
-          <a href="https://github.com/yancongya/kkbar_doc/tree/master/docs/public/release" 
+          <a :href="'https://github.com/' + brand.docsRepository + '/tree/master/docs/public/release'"
              target="_blank" rel="noopener noreferrer" class="download-btn download-btn--github">
             <i class="bi bi-github"></i>
             <div class="download-btn__text">
@@ -28,7 +41,7 @@
             </div>
           </a>
         </div>
-        
+
         <div class="download-hero__meta reveal-up">
           <span><i class="bi bi-puzzle"></i> {{ t('download.cepExt') }}</span>
           <span class="dot">·</span>
@@ -71,7 +84,7 @@
             <li><i class="bi bi-check2-circle"></i> {{ t('download.reqAE') }}</li>
             <li><i class="bi bi-check2-circle"></i> {{ t('download.reqCEP') }}</li>
           </ul>
-          
+
           <div class="download-card__header" style="margin: 16px -16px 12px; padding: 12px 16px; border-top: 1px solid #222;">
             <i class="bi bi-list-check"></i>
             <span>{{ t('download.installSteps') }}</span>
@@ -81,7 +94,7 @@
             <li>{{ t('download.step2') }}</li>
             <li>{{ t('download.step3') }}</li>
           </ol>
-          <a href="/guides/02-installation" class="doc-link">
+          <a :href="withBase('/guides/02-installation')" class="doc-link">
             <i class="bi bi-book"></i> {{ t('download.viewGuide') }}
           </a>
         </div>
@@ -91,10 +104,20 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { withBase } from 'vitepress'
+import brand from "../../brand.json"
+import { computed, ref, onMounted } from 'vue'
+import { parsePublicRelease } from '../releaseManifest.mjs'
 import { useI18n } from '../i18n'
 
 const { t, tA } = useI18n()
+const ockRelease = ref(null)
+onMounted(async () => {
+  try {
+    const response = await fetch(withBase('/release/ock-release-manifest.json'), { cache: 'no-cache' })
+    if (response.ok) ockRelease.value = parsePublicRelease(await response.json(), brand.displayName)
+  } catch { /* no published OCK release, keep the existing legacy downloads */ }
+})
 
 defineProps({ id: { type: String, default: 'download' } })
 
@@ -396,20 +419,20 @@ const changelog = computed(() => [
   .download-hero {
     padding: 36px 0 28px;
   }
-  
+
   .download-hero__title {
     font-size: 1.6rem;
   }
-  
+
   .download-body {
     grid-template-columns: 1fr;
   }
-  
+
   .download-hero__meta {
     flex-direction: column;
     gap: 4px;
   }
-  
+
   .dot { display: none; }
 }
 </style>

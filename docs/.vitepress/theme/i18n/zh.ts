@@ -1,3 +1,4 @@
+import brand from '../../brand.json'
 export default {
   nav: {
     docs: '文档',
@@ -21,7 +22,7 @@ export default {
   },
   hero: {
     title: '让工具回归工具',
-    desc: '第37次切换窗口找脚本？Kkbar把常用操作钉在一个面板上，一键触发，一站式解决全部功能的调用。',
+    desc: `第37次切换窗口找脚本？${brand.displayName}把常用操作钉在一个面板上，一键触发，一站式解决全部功能的调用。`,
     watchVideo: '观看视频',
     getStarted: '立即开始',
   },
@@ -41,7 +42,7 @@ export default {
     sortable: '拖拽排序库，支持列表和网格排序',
   },
   addFeatures: {
-    title: 'kkbar扩展特点',
+    title: `${brand.displayName}扩展特点`,
     migrate: '无缝迁移',
     migrateDesc: '一键导入KBar配置，大部分功能都可全自动迁移，老用户零成本上车。',
     nineActions: '九大动作',
@@ -128,11 +129,11 @@ export default {
   },
   faq: {
     title: '常见问题',
-    q1: '为什么开发 Kkbar？',
+    q1: `为什么开发 ${brand.displayName}？`,
     a1: 'Kbar 是我用得最多的AE扩展，但原版功能和体验还有提升空间。于是基于它二次开发，加了云备份、剪贴板管理、多面板布局等功能，做成了自己想要的样子。',
     q2: '和原版 Kbar 有什么区别？',
     a2: '多了剪贴板管理、素材快速导入、Gist云备份、多面板布局、快捷键触发等功能。简单说就是：原版能干的我都能干，原版干不了的我也能干。',
-    q3: 'Kkbar 是免费的吗？',
+    q3: `${brand.displayName} 是免费的吗？`,
     a3: '核心功能完全免费！9种动作类型、自定义工具栏、配置导入导出都能用。付费版只是去掉了弹窗广告，加了云同步和优先支持，一杯奶茶钱终身使用。',
     q4: '以后会开源吗？',
     a4: '开发这个项目投入了大量时间和精力，如果未来能回本，会考虑开源。目前先把功能做好，让大家用得爽。',
@@ -156,7 +157,7 @@ export default {
     scanSupport: '扫码支持',
     alipay: '支付宝',
     wechat: '微信',
-    copyright: 'Copyright © 2023-2026 Kkbar. All rights reserved.',
+    copyright: `Copyright © 2023-2026 ${brand.displayName}. All rights reserved.`,
     author: '烟囱鸭 - 一个做动画的',
   },
   toast: {
@@ -167,7 +168,12 @@ export default {
     alt: '全屏图片',
   },
   download: {
-    title: '下载 Kkbar',
+    currentRelease: '当前 OCK 正式版本',
+    fullPackage: '完整安装包',
+    signedPackage: '签名 ZXP',
+    manualPackage: '手动部署包',
+    legacyNotice: "OCK 正在进行品牌迁移测试，目前公开下载仍为旧版兼容安装包。",
+    title: `下载 ${brand.displayName}`,
     desc: 'AE 工具栏扩展，九种动作类型，告别窗口切换',
     cloudDrive: '网盘下载',
     github: 'GitHub 下载',
@@ -181,7 +187,7 @@ export default {
     installSteps: '安装步骤',
     step1: '下载 .zxp 文件',
     step2: '使用 ZXP Installer 安装',
-    step3: 'AE 中 窗口 → 扩展 → Kkbar',
+    step3: `AE 中 窗口 → 扩展 → ${brand.displayName}`,
     viewGuide: '查看详细安装教程',
   },
   changelog: {
@@ -232,7 +238,7 @@ export default {
       uisettings: 'UI设置',
     },
     window: {
-      title: 'Kkbar 主面板',
+      title: `${brand.displayName} 主面板`,
       collapseExpand: '展开侧边栏',
       collapseCollapse: '折叠侧边栏',
     },
@@ -313,7 +319,7 @@ export default {
       ],
     },
     guide: {
-      panel: { title: '扩展面板模式', desc: '将 Kkbar 作为独立面板嵌入 Adobe 软件侧边栏，点击按钮即可执行对应功能。', hint: '点击任意位置开始体验', tags: ['点击执行', '分类管理', '自定义布局'] },
+      panel: { title: '扩展面板模式', desc: `将 ${brand.displayName} 作为独立面板嵌入 Adobe 软件侧边栏，点击按钮即可执行对应功能。`, hint: '点击任意位置开始体验', tags: ['点击执行', '分类管理', '自定义布局'] },
       hotkey: { title: '热键触发模式', desc: '按住 Ctrl / Shift / Alt 键，每个按钮会切换为对应的功能，一个按钮最多承载 4 种操作。', hint: '点击任意位置开始体验', tags: ['Ctrl', 'Shift', 'Alt', '组合键'] },
       longpress: { title: '长按菜单模式', desc: '长按任意按钮，弹出扩展菜单。支持面板弹出和圆环两种交互形式。', hint: '点击任意位置开始体验', tags: ['长按触发', '面板模式', '圆环模式'] },
       uisettings: { title: 'UI 自定义设置', desc: '自由调整图标大小、间距、视图模式，打造专属工作流布局。', hint: '点击任意位置开始体验', tags: ['图标大小', '间距调节', '网格/列表'] },

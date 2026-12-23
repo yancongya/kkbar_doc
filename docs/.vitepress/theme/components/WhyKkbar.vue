@@ -1,6 +1,6 @@
 <template>
   <section id="why-kkbar" class="why-section">
-    <h2 class="why-title">为什么选择 Kkbar</h2>
+    <h2 class="why-title">为什么选择 {{ brand.displayName }}</h2>
     <p class="why-subtitle">{{ isExpanded ? '一站式解决全部你全部痛点' : '点击中心发射痛点球' }}</p>
 
     <div class="sphere-viewport"
@@ -46,8 +46,8 @@
         <div class="sphere-center" :class="{ 'center-expanded': isExpanded }" @click="toggleSphere"
              :style="{ transform: counterRotate }">
           <div class="center-btn" :class="{ 'btn-pulse': !isExpanded }">
-            <img v-if="isDark" src="/assets/logo/logo_animated.svg" class="center-btn__logo" alt="Kkbar" />
-            <img v-else src="/assets/logo/logo_animated-light.svg" class="center-btn__logo" alt="Kkbar" />
+            <img v-if="isDark" :src="withBase('/assets/logo/ock-dark.svg')" class="center-btn__logo" :alt="brand.displayName" />
+            <img v-else :src="withBase('/assets/logo/ock-light.svg')" class="center-btn__logo" :alt="brand.displayName" />
           </div>
         </div>
       </div>
@@ -56,6 +56,8 @@
 </template>
 
 <script setup>
+import { withBase } from 'vitepress'
+import brand from "../../brand.json"
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 
 defineProps({ isDark: { type: Boolean, default: true } })
@@ -134,7 +136,7 @@ const counterRotate = computed(() =>
 function cardStyle(idx) {
   const p = spherePoints[idx]
   const progress = animationProgress.value
-  
+
   if (!isExpanded.value && !isAnimating.value) {
     // 收缩状态：所有卡片在中心
     return {
@@ -143,7 +145,7 @@ function cardStyle(idx) {
       transition: 'all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)',
     }
   }
-  
+
   if (isAnimating.value) {
     // 动画中：从中心发射到球面位置
     const currentX = p.x * progress
@@ -151,14 +153,14 @@ function cardStyle(idx) {
     const currentZ = p.z * progress
     const scale = 0.3 + 0.7 * progress
     const opacity = progress
-    
+
     return {
       transform: `translate3d(${currentX}px, ${currentY}px, ${currentZ}px) rotateY(${-rotY.value}deg) rotateX(${-rotX.value}deg) scale(${scale})`,
       opacity: opacity,
       transition: 'none',
     }
   }
-  
+
   // 展开状态：球面位置
   return {
     transform: `translate3d(${p.x}px, ${p.y}px, ${p.z}px) rotateY(${-rotY.value}deg) rotateX(${-rotX.value}deg)`,
@@ -174,7 +176,7 @@ function particleStyle(i) {
   const size = 2 + Math.random() * 4
   const duration = 0.5 + Math.random() * 0.5
   const delay = Math.random() * 0.3
-  
+
   return {
     '--angle': `${angle}rad`,
     '--distance': `${distance}px`,
@@ -188,7 +190,7 @@ function particleStyle(i) {
 // 切换球体状态
 function toggleSphere() {
   if (isAnimating.value) return
-  
+
   if (isExpanded.value) {
     // 收缩动画
     isAnimating.value = true
@@ -211,18 +213,18 @@ function toggleSphere() {
 // 动画进度控制
 function animateProgress(from, to, duration, callback) {
   const startTime = Date.now()
-  
+
   function update() {
     const elapsed = Date.now() - startTime
     const progress = Math.min(elapsed / duration, 1)
-    
+
     // 使用缓动函数
     const eased = progress < 0.5
       ? 4 * progress * progress * progress
       : 1 - Math.pow(-2 * progress + 2, 3) / 2
-    
+
     animationProgress.value = from + (to - from) * eased
-    
+
     if (progress < 1) {
       requestAnimationFrame(update)
     } else {
@@ -230,7 +232,7 @@ function animateProgress(from, to, duration, callback) {
       callback()
     }
   }
-  
+
   requestAnimationFrame(update)
 }
 
@@ -329,7 +331,7 @@ onMounted(() => {
   animate()
   // 初始状态：收缩，等待滚动触发展开
   animationProgress.value = 0
-  
+
   // 监听滚动，进入视口时自动展开
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -340,11 +342,11 @@ onMounted(() => {
       }
     })
   }, { threshold: 0.3 })
-  
+
   if (viewportRef.value) {
     observer.observe(viewportRef.value)
   }
-  
+
   // 连线更新
   lineTimer = setInterval(updateLines, 100)
 })
@@ -594,11 +596,11 @@ onUnmounted(() => {
 }
 
 @keyframes center-pulse {
-  0%, 100% { 
+  0%, 100% {
     box-shadow: 0 8px 32px rgba(167, 139, 250, 0.4);
     transform: scale(1);
   }
-  50% { 
+  50% {
     box-shadow: 0 8px 56px rgba(167, 139, 250, 0.65);
     transform: scale(1.05);
   }

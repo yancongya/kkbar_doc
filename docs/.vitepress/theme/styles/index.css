@@ -40,7 +40,7 @@ html.dark {
   --header-bg: #edececa5;
   /* color: #312f2f; */
   --hero-gradient: #fcfcfc;
-  --hero-bg-img: url("../assets/images/background/dots-dark.svg");
+  --hero-bg-img: url("/assets/images/background/dots-dark.svg");
 
   --theme-accent: #4a9eff;
   --theme-primary: #232323;
@@ -77,7 +77,7 @@ html.dark {
   --header-bg: #232323a5;
 
   --hero-gradient: #000;
-  --hero-bg-img: url("../assets/images/background/dots.svg");
+  --hero-bg-img: url("/assets/images/background/dots.svg");
 
   --theme-accent: #4a9eff;
   --theme-primary: #f5f5f5;

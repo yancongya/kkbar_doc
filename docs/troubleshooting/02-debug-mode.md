@@ -5,39 +5,44 @@
 ### Windows
 
 1. 打开注册表编辑器（运行 `regedit`）
-2. 导航到 `HKEY_CURRENT_USER\Software\Adobe\CSXS.11`
+2. 导航到 `HKEY_CURRENT_USER\Software\Adobe\CSXS.N`，将 `N` 替换为该 AE 安装使用的 CEP Runtime 版本号
 3. 新建字符串值，名称为 `PlayerDebugMode`，值为 `1`
 4. 重启 Adobe After Effects
 
-> 注：`CSXS.11` 中的版本号可能因 AE 版本不同而有所差异：
-> - AE 2020: CSXS.11
-> - AE 2021: CSXS.12
-> - AE 2022: CSXS.13
-> - 以此类推
+> 不要按 AE 年份自行递增 CSXS 版本。可查看仓库随包提供的 `public/pkg/安装方法.txt` 中已核实的版本提示；其他 AE/CEP 组合请以实际安装的 CEP Runtime 为准。
 
 ### macOS
 
 1. 打开终端
 2. 执行命令：
    ```bash
-   defaults write com.adobe.CSXS.11 PlayerDebugMode -string "1"
+   defaults write com.adobe.CSXS.N PlayerDebugMode -string "1"
    ```
+   执行前将 `N` 替换为该 AE 安装使用的 CEP Runtime（CSXS）版本号。
 3. 重启 Adobe After Effects
 
 ---
 
 ## 查看日志
 
-### Kkbar 内置日志
+### OCK 内置日志
 
-1. 在主面板中点击右键或使用快捷键打开日志查看器
-2. 日志包含：信息、警告、错误等类型
-3. 可按类型过滤查看
+1. 点击面板导航栏的日志图标，或从扩展标题旁的 **≡** 选择 **查看日志…**。
+2. 按级别、分类和关键词组合筛选。底部计数显示「筛选结果 / 总条数」；条目可展开详情，或单独复制。
+3. 最新日志在底部。向上翻阅会暂停跟随，点底栏跟随按钮即可返回最新条目。**复制** 和 **导出** 只处理当前筛选结果，**清空** 则需要确认并清除全部日志。
+
+日志保留最近 500 条，保存在本地面板存储。面板里的控制台警告、错误和未捕获异常与 OCK 运行事件一起显示。常见凭据会隐藏，导出前仍应检查是否含本机路径、项目名等敏感内容。存储失败时新日志仍可在本次会话查看。
+
+### 让本机 Agent 读取
+
+在 **OCK 1 → 查看日志 → 本地调试日志** 开启后，点 **复制 Agent 命令**，交给可信的本机 Agent 执行。接口为只读的 `http://127.0.0.1:48766/logs`，需要每次开启时新生成的访问令牌，不支持跨机器或网页跨域访问。默认返回最近 50 条，不受面板筛选影响；可追加 limit（1–200）、level、category、q 筛选。关闭开关或关闭、重载 OCK 1 即断开，旧令牌作废。
+
+`.debug` 随 CEP 构建、ZXP 和热更新包提供，配置的是 Adobe DevTools 端口 8860–8862，不是给 Agent 用的 JSON 接口。日志面板不扫描 Adobe 或其他扩展在磁盘上的原生日志。
 
 ### 浏览器调试
 
-1. 在面板地址栏添加调试参数：`#__debug__`
-2. 使用浏览器开发者工具（F12）查看控制台输出
+1. 使用浏览器预览时，在开发服务器页面打开浏览器开发者工具查看前端控制台。
+2. 浏览器预览不等同于 CEP 宿主；本项目没有处理 `#__debug__` 参数。CEP 中的宿主行为须在 After Effects 面板内检查。
 
 ---
 

@@ -1,17 +1,17 @@
 <template>
   <div class="navbar-social">
-    <a v-for="link in links" :key="link.label" 
-       :href="link.href" 
+    <a v-for="link in links" :key="link.label"
+       :href="link.href"
        :aria-label="link.label"
        class="navbar-social__link"
        :class="{ 'navbar-social__link--icon': link.icon }"
-       target="_blank" 
+       target="_blank"
        rel="noopener noreferrer"
        @click="link.action ? link.action($event) : null">
       <img v-if="link.icon" :src="link.icon" class="navbar-social__icon" :class="link.iconClass" :alt="link.label" />
       <i v-else class="bi" :class="link.biIcon"></i>
     </a>
-    
+
     <!-- Toast -->
     <Transition name="toast">
       <div v-if="showToast" class="navbar-social__toast">
@@ -22,6 +22,7 @@
 </template>
 
 <script setup>
+import { withBase } from 'vitepress'
 import { ref } from 'vue'
 import { useI18n } from '../i18n'
 
@@ -53,19 +54,19 @@ const links = [
   {
     label: 'GitHub',
     href: 'https://github.com/yancongya',
-    icon: '/assets/icons/github.svg',
+    icon: withBase('/assets/icons/github.svg'),
     iconClass: 'icon-invert'
   },
   {
     label: 'Bilibili',
     href: 'https://space.bilibili.com/100881808/',
-    icon: '/assets/icons/bilibili.svg',
+    icon: withBase('/assets/icons/bilibili.svg'),
     iconClass: 'icon-no-invert'
   },
   {
     label: '小红书',
     href: 'https://xhslink.com/m/9v4RK5HQzsc',
-    icon: '/assets/icons/xiaohongshu.svg',
+    icon: withBase('/assets/icons/xiaohongshu.svg'),
     iconClass: 'icon-no-invert'
   },
   {

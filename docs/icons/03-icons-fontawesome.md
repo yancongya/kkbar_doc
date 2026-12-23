@@ -1,7 +1,7 @@
 # FontAwesome 图标
 
 
-Kkbar 集成了 FontAwesome 4.7 图标库，提供 783 个条目（含别名）供选择。
+OCK 集成了 FontAwesome 4.7 图标库，提供 783 个条目（含别名）供选择。
 
 ## 使用方法
 

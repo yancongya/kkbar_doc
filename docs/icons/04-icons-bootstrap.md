@@ -1,6 +1,6 @@
 # Bootstrap Icons
 
-Kkbar 集成了 Bootstrap Icons 1.11.3，提供 2,050 个图标供选择。
+OCK 集成了 Bootstrap Icons 1.11.3，提供 2,050 个图标供选择。
 
 ## 使用方法
 

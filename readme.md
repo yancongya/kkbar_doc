@@ -1,108 +1,31 @@
-# Kkbar Docs
+# OCK · 官方网站
 
-<p align="center">
-  <img src="https://img.shields.io/badge/VitePress-1.6.3-blue?style=flat-square&logo=vite" alt="VitePress">
-  <img src="https://img.shields.io/badge/Astro-4.4.0-purple?style=flat-square&logo=astro" alt="Astro">
-  <img src="https://img.shields.io/badge/Vue-3.5-41b883?style=flat-square&logo=vuedotjs" alt="Vue">
-  <img src="https://img.shields.io/badge/Tailwind-3.4-38BDF8?style=flat-square&logo=tailwindcss" alt="Tailwind CSS">
-  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License">
-</p>
+[正式官网](https://kkbar.itycon.cn/) · [GitHub Pages 文档镜像](https://yancongya.github.io/kkbar_doc/)
 
-<p align="center">
-  <a href="https://kkbar.itycon.cn/">📖 在线文档</a>
-  &nbsp;|&nbsp;
-  <a href="https://github.com/yancongya/kkbar_doc">GitHub</a>
-</p>
+One Click is OK。基于 VitePress、Vue 3、GSAP 和 Tailwind CSS 的统一网站，采用同一品牌配置管理落地页、用户文档和下载页。OCK 是 Kkbar 的新品牌，目前正式下载仍为旧版兼容包，待新版本完成公开发行。
 
-> Kkbar 官方文档站，基于 VitePress 构建。
+## 结构
 
-## 项目结构
+| 路径 | 用途 |
+| --- | --- |
+| `docs/.vitepress/theme/LandingPage.vue` | 正式网站首页与功能演示 |
+| `docs/guides/`、`features/`、`icons/`、`settings/`、`troubleshooting/`、`legal/` | 文档页面 |
+| `docs/public/assets/` | 网站静态素材 |
+| `docs/public/release/` | 已授权公开的版本文件、校验清单与兼容下载 |
+| `index.html`、`css/`、`landing/` | 历史静态样例与未完成的 Astro 试验，不参与正式构建 |
 
-```
-kkbar_doc/
-├── docs/           # VitePress 文档站 (主要)
-├── landing/        # Astro 落地页
-└── assets/         # 公共资源
-```
+## 开发与部署
 
-| 目录 | 技术栈 | 说明 |
-|------|--------|------|
-| `docs/` | VitePress + Vue 3 | 用户文档、指南、功能说明 |
-| `landing/` | Astro + Starlight | 营销落地页 |
-
-## 快速开始
-
-### 安装
-
-```bash
-yarn install
-```
-
-### 启动文档站
-
-```bash
-yarn docs:dev
-```
-
-### 构建
-
-```bash
-yarn docs:build
-```
-
-### 预览
-
-```bash
-yarn docs:preview
-```
-
-## 子项目
-
-### docs - VitePress 文档站
-
-```bash
-cd docs
+```sh
+yarn install --frozen-lockfile
 yarn dev
+yarn build
+yarn preview
 ```
 
-### landing - Astro 落地页
+- Vercel 正式域名根路径：`yarn docs:build:vercel`。
+- GitHub Pages 兼容镜像：工作流从站点仓库 master 构建，按实际仓库名确定 base；本地可用 `SITE_BASE=/kkbar_doc/` 或 `/ock_doc/` 验证子路径。
+- 产品私有仓库以 `website/` 子模块固定此独立仓库版本，网站只有这一份源码。
+- 老 Kkbar 完整安装包保留原始 LFS 文件和旧下载路径，Vercel 使用校验过的历史文件重定向，Pages 构建取得实际 LFS 对象；旧版手动部署 ZIP 不改。新 OCK 发版使用独立公开文件名和清单，不覆盖历史下载。
 
-```bash
-cd landing
-yarn install
-yarn dev
-```
-
-## 文档结构
-
-```
-docs/
-├── .vitepress/
-│   ├── config.mts      # VitePress 配置
-│   ├── public/         # 静态资源
-│   └── theme/          # 自定义主题
-├── guides/             # 用户指南
-├── features/           # 功能文档
-├── icons/              # 图标库文档
-├── settings/           # 设置说明
-└── troubleshooting/    # 故障排除
-```
-
-## 技术栈
-
-| 徽章 | 说明 |
-|------|------|
-| ![VitePress](https://img.shields.io/badge/VitePress-1.6.3-blue) | 文档框架 |
-| ![Astro](https://img.shields.io/badge/Astro-4.4.0-purple) | 静态站点 |
-| ![Vue](https://img.shields.io/badge/Vue-3.5-41b883) | UI 框架 |
-| ![Tailwind](https://img.shields.io/badge/Tailwind-3.4-38BDF8) | CSS 框架 |
-| ![License](https://img.shields.io/badge/License-MIT-green) | 开源协议 |
-
-## 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
-1. 文档修改在 `docs/` 目录下进行
-2. 遵循 VitePress Markdown 规范
-3. 图片放入 `docs/public/assets/` 目录
-4. 提交前运行 `yarn docs:build` 确保构建通过
+只有经过授权的公开版本可以同步并触发部署。Orbit 授权后端保持原有产品身份。

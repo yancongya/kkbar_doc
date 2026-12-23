@@ -26,8 +26,8 @@
     </div>
     <button class="workflow-center" type="button" @click="handleClick" @dblclick="handleDblClick">
       <div class="center-btn" :class="{ 'center-btn--playing': isPlaying }">
-        <img v-if="logoVersion === 1" src="/assets/logo/logo_animated.svg" class="center-btn__logo" :key="logoKey" alt="Kkbar" />
-        <img v-else src="/assets/logo/logo_animated-light.svg" class="center-btn__logo" :key="logoKey" alt="Kkbar" />
+        <img v-if="logoVersion === 1" :src="withBase('/assets/logo/ock-dark.svg')" class="center-btn__logo" :key="logoKey" :alt="brand.displayName" />
+        <img v-else :src="withBase('/assets/logo/ock-light.svg')" class="center-btn__logo" :key="logoKey" :alt="brand.displayName" />
       </div>
     </button>
     <!-- 下连线 -->
@@ -71,8 +71,8 @@
       </div>
       <button class="workflow-center" type="button" @click="handleClick" @dblclick="handleDblClick">
         <div class="center-btn" :class="{ 'center-btn--playing': isPlaying }">
-          <img v-if="logoVersion === 1" src="/assets/logo/logo_animated.svg" class="center-btn__logo" :key="logoKey" alt="Kkbar" />
-          <img v-else src="/assets/logo/logo_animated-light.svg" class="center-btn__logo" :key="logoKey" alt="Kkbar" />
+          <img v-if="logoVersion === 1" :src="withBase('/assets/logo/ock-dark.svg')" class="center-btn__logo" :key="logoKey" :alt="brand.displayName" />
+          <img v-else :src="withBase('/assets/logo/ock-light.svg')" class="center-btn__logo" :key="logoKey" :alt="brand.displayName" />
         </div>
       </button>
       <div class="workflow-right" ref="rightPanel">
@@ -103,6 +103,8 @@
 </template>
 
 <script setup>
+import { withBase } from 'vitepress'
+import brand from "../../brand.json"
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import gsap from 'gsap'
 
@@ -174,21 +176,21 @@ const activeBtnIdx = ref(-1) // 当前高亮的按钮索引
 
 // 面板版本数据
 const panelVersions = {
-  1: { title: 'Kkbar 1', buttons: [
+  1: { title: brand.displayName + ' 1', buttons: [
     { icon: 'bi-play-fill', color: '#22c55e' }, { icon: 'bi-clipboard-fill', color: '#f97316' },
     { icon: 'bi-magic', color: '#a78bfa' }, { icon: 'bi-layers-fill', color: '#4a9eff' },
     { icon: 'bi-code-slash', color: '#ef4444' }, { icon: 'bi-window', color: '#eab308' },
     { icon: 'bi-list-ul', color: '#ec4899' }, { icon: 'bi-file-code-fill', color: '#06b6d4' },
     { icon: 'bi-terminal-fill', color: '#8b5cf6' }
   ]},
-  2: { title: 'Kkbar 2', buttons: [
+  2: { title: brand.displayName + ' 2', buttons: [
     { icon: 'bi-braces', color: '#f97316' }, { icon: 'bi-stack', color: '#22c55e' },
     { icon: 'bi-lightning', color: '#8b5cf6' }, { icon: 'bi-hash', color: '#4a9eff' },
     { icon: 'bi-terminal', color: '#ef4444' }, { icon: 'bi-display', color: '#ec4899' },
     { icon: 'bi-menu-button-wide-fill', color: '#eab308' }, { icon: 'bi-clipboard2-fill', color: '#06b6d4' },
     { icon: 'bi-cpu-fill', color: '#a78bfa' }
   ]},
-  3: { title: 'Kkbar 3', buttons: [
+  3: { title: brand.displayName + ' 3', buttons: [
     { icon: 'bi-file-earmark-code-fill', color: '#a78bfa' }, { icon: 'bi-grid-3x3-gap-fill', color: '#818cf8' },
     { icon: 'bi-lightning-fill', color: '#f59e0b' }, { icon: 'bi-hash', color: '#3b82f6' },
     { icon: 'bi-chevron-right', color: '#16a34a' }, { icon: 'bi-display', color: '#d97706' },
@@ -279,7 +281,7 @@ function initRopes() {
     ropes.push(createRope())
   }
   rightRope = createRope()
-  
+
   // 初始化光点动画
   initDotAnimations()
 }
@@ -289,20 +291,20 @@ function initDotAnimations() {
   // 清除旧动画
   dotAnimations.forEach(anim => anim?.kill())
   dotAnimations.length = 0
-  
+
   const svg = svgEl.value
   if (!svg) return
-  
+
   // 左侧连线的光点
   const leftDots = svg.querySelectorAll('.flow-dot-left')
   leftDots.forEach((dot, i) => {
     const line = svg.querySelectorAll('.flow-line-left')[i]
     if (!line) return
-    
+
     const anim = { progress: Math.random(), speed: 0.002 + Math.random() * 0.002, dot, line }
     dotAnimations.push(anim)
   })
-  
+
   // 右侧连线的光点（多个）
   const rightDots = svg.querySelectorAll('.flow-dot-right')
   const rightLine = svg.querySelector('.flow-line-right')
@@ -320,17 +322,17 @@ function updateDots() {
   dotAnimations.forEach(anim => {
     const { dot, line, speed } = anim
     if (!dot || !line) return
-    
+
     // 更新进度
     anim.progress += speed * (isLTR.value ? 1 : -1)
     if (anim.progress > 1) anim.progress = 0
     if (anim.progress < 0) anim.progress = 1
-    
+
     // 获取路径长度
     const length = line.getTotalLength()
     if (!length) return
     const point = line.getPointAtLength(anim.progress * length)
-    
+
     // 更新光点位置
     dot.setAttribute('cx', point.x)
     dot.setAttribute('cy', point.y)
@@ -353,7 +355,7 @@ function createRope() {
 function updateRopePhysics(rope, startX, startY, endX, endY) {
   const nodes = rope.nodes
   const n = nodes.length
-  
+
   // 设置端点
   nodes[0].x = startX
   nodes[0].y = startY
@@ -361,36 +363,36 @@ function updateRopePhysics(rope, startX, startY, endX, endY) {
   nodes[n - 1].x = endX
   nodes[n - 1].y = endY
   nodes[n - 1].pinned = true
-  
+
   // Verlet 积分（更新位置）
   for (let i = 1; i < n - 1; i++) {
     const node = nodes[i]
     const vx = (node.x - node.prevX) * DAMPING
     const vy = (node.y - node.prevY) * DAMPING
-    
+
     node.prevX = node.x
     node.prevY = node.y
-    
+
     node.x += vx
     node.y += vy + GRAVITY
   }
-  
+
   // 约束求解（保持节点间距）
   for (let iter = 0; iter < ITERATIONS; iter++) {
     for (let i = 0; i < n - 1; i++) {
       const a = nodes[i]
       const b = nodes[i + 1]
-      
+
       const dx = b.x - a.x
       const dy = b.y - a.y
       const dist = Math.sqrt(dx * dx + dy * dy)
-      
+
       // 目标间距（均匀分布）
       const targetDist = 1 / (n - 1)
-      
+
       if (dist > 0) {
         const diff = (dist - targetDist) / dist * STIFFNESS
-        
+
         if (!a.pinned) {
           a.x += dx * diff * 0.5
           a.y += dy * diff * 0.5
@@ -408,27 +410,27 @@ function updateRopePhysics(rope, startX, startY, endX, endY) {
 function ropeToPath(rope) {
   const nodes = rope.nodes
   if (nodes.length < 2) return ''
-  
+
   let d = `M ${nodes[0].x} ${nodes[0].y}`
-  
+
   // 使用二次贝塞尔曲线平滑连接
   for (let i = 1; i < nodes.length - 1; i++) {
     const prev = nodes[i - 1]
     const curr = nodes[i]
     const next = nodes[i + 1]
-    
+
     const cp1x = prev.x + (curr.x - prev.x) * 0.5
     const cp1y = prev.y + (curr.y - prev.y) * 0.5
     const cp2x = curr.x + (next.x - curr.x) * 0.5
     const cp2y = curr.y + (next.y - curr.y) * 0.5
-    
+
     d += ` Q ${curr.x} ${curr.y} ${cp2x} ${cp2y}`
   }
-  
+
   // 最后一个节点
   const last = nodes[nodes.length - 1]
   d += ` L ${last.x} ${last.y}`
-  
+
   return d
 }
 
@@ -438,7 +440,7 @@ function updateLines() {
     requestAnimationFrame(updateLines)
     return
   }
-  
+
   const svg = svgEl.value
   if (!svg) return
   if (!container.value) return
@@ -471,10 +473,10 @@ function updateLines() {
     updateRopePhysics(rightRope, cx + 50, cy, rx, ry)
     rightPath.setAttribute('d', ropeToPath(rightRope))
   }
-  
+
   // 更新光点位置
   updateDots()
-  
+
   requestAnimationFrame(updateLines)
 }
 
@@ -484,15 +486,15 @@ let dragState = null
 function onCardMouseDown(e) {
   // 手机模式下禁用拖拽
   if (isMobile.value) return
-  
+
   const card = e.target.closest('.terminal-card')
   if (!card) return
   e.preventDefault()
-  
+
   const idx = parseInt(card.dataset.idx)
   const pos = cardPositions[idx]
   const rect = container.value.getBoundingClientRect()
-  
+
   dragState = {
     card,
     idx,
@@ -500,10 +502,10 @@ function onCardMouseDown(e) {
     startX: e.clientX - rect.left - pos.x,
     startY: e.clientY - rect.top - pos.y
   }
-  
+
   // 停止之前的 GSAP 动画
   gsap.killTweensOf(pos)
-  
+
   document.addEventListener('mousemove', onCardMouseMove)
   document.addEventListener('mouseup', onCardMouseUp)
 }
@@ -514,7 +516,7 @@ function onCardMouseMove(e) {
 
   const rect = dragState.rect
   const pos = cardPositions[dragState.idx]
-  
+
   // 直接修改对象 + 直接操作 DOM（零延迟）
   pos.x = e.clientX - rect.left - dragState.startX
   pos.y = e.clientY - rect.top - dragState.startY
@@ -524,16 +526,16 @@ function onCardMouseMove(e) {
 
 function onCardMouseUp() {
   if (!dragState) return
-  
+
   // 保存引用（dragState 会被清空）
   const card = dragState.card
   const pos = cardPositions[dragState.idx]
-  
+
   // 清空拖拽状态
   dragState = null
   document.removeEventListener('mousemove', onCardMouseMove)
   document.removeEventListener('mouseup', onCardMouseUp)
-  
+
   // 弹簧惯性（使用保存的引用）
   gsap.to(pos, {
     x: pos.x,
@@ -553,7 +555,7 @@ let rightDragState = null
 function onRightMouseDown(e) {
   // 手机模式下禁用拖拽
   if (isMobile.value) return
-  
+
   e.preventDefault()
   rightDragState = {
     startX: e.clientX - rightPos.x,
@@ -567,7 +569,7 @@ function onRightMouseDown(e) {
 function onRightMouseMove(e) {
   if (!rightDragState) return
   e.preventDefault()
-  
+
   rightPos.x = e.clientX - rightDragState.startX
   rightPos.y = e.clientY - rightDragState.startY
   rightPanel.value.style.transform = `translate(${rightPos.x}px, ${rightPos.y}px)`
@@ -575,13 +577,13 @@ function onRightMouseMove(e) {
 
 function onRightMouseUp() {
   if (!rightDragState) return
-  
+
   const panel = rightPanel.value
-  
+
   rightDragState = null
   document.removeEventListener('mousemove', onRightMouseMove)
   document.removeEventListener('mouseup', onRightMouseUp)
-  
+
   gsap.to(rightPos, {
     x: 0,
     y: 0,
@@ -642,7 +644,7 @@ onUnmounted(() => {
 // 按钮高亮循环动画（随机）
 function startBtnAnimation() {
   const totalBtns = 9
-  
+
   btnAnimTimer = setInterval(() => {
     // 随机选择一个按钮
     activeBtnIdx.value = Math.floor(Math.random() * totalBtns)
@@ -656,10 +658,10 @@ function handleClick() {
   logoVersion.value = logoVersion.value === 1 ? 2 : 1
   isPlaying.value = true
   logoKey.value++
-  
+
   // 通知父组件流向改变
   emit('flowChange', isLTR.value ? 'ltr' : 'rtl')
-  
+
   setTimeout(() => { isFlowSwitching.value = false; isPlaying.value = false }, 800)
 }
 
@@ -1104,31 +1106,31 @@ function handleDblClick() {
 }
 
 /* 亮色模式 */
-html:not(.dark) .terminal-card { 
-  background: #ffffff; 
+html:not(.dark) .terminal-card {
+  background: #ffffff;
   box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
   border-radius: 8px;
 }
-html:not(.dark) .terminal-card__header { 
-  background: linear-gradient(to bottom, #f8f9fa, #f1f3f5); 
+html:not(.dark) .terminal-card__header {
+  background: linear-gradient(to bottom, #f8f9fa, #f1f3f5);
 }
 html:not(.dark) .terminal-card__title { color: #1a1a2e; }
 html:not(.dark) .terminal-card__line { color: #495057; }
 html:not(.dark) .terminal-card__io { background: #7c3aed; }
 
-html:not(.dark) .grid-panel { 
-  background: #ffffff; 
+html:not(.dark) .grid-panel {
+  background: #ffffff;
   box-shadow: 0 4px 16px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.05);
   border-radius: 12px;
 }
-html:not(.dark) .grid-panel__header { 
-  background: linear-gradient(to bottom, #f8f9fa, #f1f3f5); 
+html:not(.dark) .grid-panel__header {
+  background: linear-gradient(to bottom, #f8f9fa, #f1f3f5);
 }
 html:not(.dark) .grid-panel__title { color: #1a1a2e; }
 html:not(.dark) .grid-panel__io { background: #6366f1; }
 
-html:not(.dark) .grid-btn { 
-  background: #f8f9fa; 
+html:not(.dark) .grid-btn {
+  background: #f8f9fa;
   box-shadow: 0 1px 3px rgba(0,0,0,0.05);
   border: 1px solid rgba(0,0,0,0.06);
 }
@@ -1136,14 +1138,14 @@ html:not(.dark) .grid-btn:hover {
   border-color: rgba(99, 102, 241, 0.4);
   background: #f0f0f5;
 }
-html:not(.dark) .grid-btn--active { 
-  background: #e9ecef; 
+html:not(.dark) .grid-btn--active {
+  background: #e9ecef;
   border-color: rgba(99, 102, 241, 0.5);
   box-shadow: 0 0 8px rgba(99, 102, 241, 0.1);
 }
 
-html:not(.dark) .center-btn { 
-  background: linear-gradient(135deg, #7c3aed, #6366f1); 
+html:not(.dark) .center-btn {
+  background: linear-gradient(135deg, #7c3aed, #6366f1);
   box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.4);
 }
 

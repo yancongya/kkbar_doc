@@ -1,4 +1,6 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { withBase } from 'vitepress'
+import brand from "../brand.json"
 import { ref, watch, onMounted, onUnmounted, nextTick, computed } from 'vue'
 import { useData } from 'vitepress'
 import CepPreview from './components/CepPreview.vue'
@@ -108,15 +110,15 @@ async function copyNewEmail() {
 
 function createFeatureData() {
   return {
-    jsx: { title: t('featureCards.jsx.title'), desc: t('featureCards.jsx.desc'), link: '/features/03-actions-jsx/' },
-    preset: { title: t('featureCards.preset.title'), desc: t('featureCards.preset.desc'), link: '/features/04-actions-preset/' },
-    effect: { title: t('featureCards.effect.title'), desc: t('featureCards.effect.desc'), link: '/features/05-actions-effect/' },
-    expression: { title: t('featureCards.expression.title'), desc: t('featureCards.expression.desc'), link: '/features/06-actions-expression/' },
-    scriptlet: { title: t('featureCards.scriptlet.title'), desc: t('featureCards.scriptlet.desc'), link: '/features/07-actions-scriptlet/' },
-    panel: { title: t('featureCards.panel.title'), desc: t('featureCards.panel.desc'), link: '/features/08-actions-panel/' },
-    menuItem: { title: t('featureCards.menuItem.title'), desc: t('featureCards.menuItem.desc'), link: '/features/09-actions-menuitem/' },
-    clipboard: { title: t('featureCards.clipboard.title'), desc: t('featureCards.clipboard.desc'), link: '/features/10-actions-clipboard/' },
-    shell: { title: t('featureCards.shell.title'), desc: t('featureCards.shell.desc'), link: '/features/11-actions-shell/' },
+    jsx: { title: t('featureCards.jsx.title'), desc: t('featureCards.jsx.desc'), link: withBase('/features/03-actions-jsx/') },
+    preset: { title: t('featureCards.preset.title'), desc: t('featureCards.preset.desc'), link: withBase('/features/04-actions-preset/') },
+    effect: { title: t('featureCards.effect.title'), desc: t('featureCards.effect.desc'), link: withBase('/features/05-actions-effect/') },
+    expression: { title: t('featureCards.expression.title'), desc: t('featureCards.expression.desc'), link: withBase('/features/06-actions-expression/') },
+    scriptlet: { title: t('featureCards.scriptlet.title'), desc: t('featureCards.scriptlet.desc'), link: withBase('/features/07-actions-scriptlet/') },
+    panel: { title: t('featureCards.panel.title'), desc: t('featureCards.panel.desc'), link: withBase('/features/08-actions-panel/') },
+    menuItem: { title: t('featureCards.menuItem.title'), desc: t('featureCards.menuItem.desc'), link: withBase('/features/09-actions-menuitem/') },
+    clipboard: { title: t('featureCards.clipboard.title'), desc: t('featureCards.clipboard.desc'), link: withBase('/features/10-actions-clipboard/') },
+    shell: { title: t('featureCards.shell.title'), desc: t('featureCards.shell.desc'), link: withBase('/features/11-actions-shell/') },
   }
 }
 
@@ -174,7 +176,7 @@ onMounted(() => {
     resizeObserver = new ResizeObserver(() => updateDialogScale())
     resizeObserver.observe(dialogViewportRef.value)
   }
-  
+
   // 手机端：拖拽时实时切换面板
   setTimeout(() => {
     const cardList = document.getElementById('feature-card-list')
@@ -244,40 +246,40 @@ function createFaqList() {
 
 function createArticleList() {
   return [
-    { img: '/assets/images/intro.png', title: t('articleList.featureOverview') },
-    { img: '/assets/images/install.png', title: t('articleList.installGuide') },
-    { img: '/assets/images/cep.png', title: t('articleList.cepPreview') },
-    { img: '/assets/images/buttons.png', title: t('articleList.customButtons') },
-    { img: '/assets/images/actions.png', title: t('articleList.nineActions') },
-    { img: '/assets/images/jsx0.png', title: t('articleList.scriptExec') },
-    { img: '/assets/images/presets0.png', title: t('articleList.presetMgmt') },
-    { img: '/assets/images/eefect.png', title: t('articleList.effects') },
-    { img: '/assets/images/exp.png', title: t('articleList.expressions') },
-    { img: '/assets/images/scripttlet0.png', title: t('articleList.scriptlets') },
-    { img: '/assets/images/panel.png', title: t('articleList.panels') },
-    { img: '/assets/images/clipboard0.png', title: t('articleList.clipboardCopy') },
-    { img: '/assets/images/clipboard1.png', title: t('articleList.clipboardPaste') },
-    { img: '/assets/images/clipboard2.png', title: t('articleList.clipboardMgmt') },
-    { img: '/assets/images/shell0.png', title: t('articleList.shellConfig') },
-    { img: '/assets/images/shell1.png', title: t('articleList.shellExec') },
-    { img: '/assets/images/shell2.png', title: t('articleList.shellResult') },
-    { img: '/assets/images/icons0.png', title: t('articleList.iconBuiltin') },
-    { img: '/assets/images/icons1.png', title: t('articleList.iconFA') },
-    { img: '/assets/images/icons2.png', title: t('articleList.iconBI') },
-    { img: '/assets/images/icons3.png', title: t('articleList.iconCustom') },
-    { img: '/assets/images/transfrom.png', title: t('articleList.uiSettings') },
-    { img: '/assets/images/vs.png', title: t('articleList.featureCompare') },
+    { img: withBase('/assets/images/intro.png'), title: t('articleList.featureOverview') },
+    { img: withBase('/assets/images/install.png'), title: t('articleList.installGuide') },
+    { img: withBase('/assets/images/cep.png'), title: t('articleList.cepPreview') },
+    { img: withBase('/assets/images/buttons.png'), title: t('articleList.customButtons') },
+    { img: withBase('/assets/images/actions.png'), title: t('articleList.nineActions') },
+    { img: withBase('/assets/images/jsx0.png'), title: t('articleList.scriptExec') },
+    { img: withBase('/assets/images/presets0.png'), title: t('articleList.presetMgmt') },
+    { img: withBase('/assets/images/eefect.png'), title: t('articleList.effects') },
+    { img: withBase('/assets/images/exp.png'), title: t('articleList.expressions') },
+    { img: withBase('/assets/images/scripttlet0.png'), title: t('articleList.scriptlets') },
+    { img: withBase('/assets/images/panel.png'), title: t('articleList.panels') },
+    { img: withBase('/assets/images/clipboard0.png'), title: t('articleList.clipboardCopy') },
+    { img: withBase('/assets/images/clipboard1.png'), title: t('articleList.clipboardPaste') },
+    { img: withBase('/assets/images/clipboard2.png'), title: t('articleList.clipboardMgmt') },
+    { img: withBase('/assets/images/shell0.png'), title: t('articleList.shellConfig') },
+    { img: withBase('/assets/images/shell1.png'), title: t('articleList.shellExec') },
+    { img: withBase('/assets/images/shell2.png'), title: t('articleList.shellResult') },
+    { img: withBase('/assets/images/icons0.png'), title: t('articleList.iconBuiltin') },
+    { img: withBase('/assets/images/icons1.png'), title: t('articleList.iconFA') },
+    { img: withBase('/assets/images/icons2.png'), title: t('articleList.iconBI') },
+    { img: withBase('/assets/images/icons3.png'), title: t('articleList.iconCustom') },
+    { img: withBase('/assets/images/transfrom.png'), title: t('articleList.uiSettings') },
+    { img: withBase('/assets/images/vs.png'), title: t('articleList.featureCompare') },
   ]
 }
 
 function createAdditionalFeatures() {
   return [
-    { img: '/assets/images/piont/1.png', title: t('addFeatures.migrate'), desc: t('addFeatures.migrateDesc') },
-    { img: '/assets/images/piont/2.png', title: t('addFeatures.nineActions'), desc: t('addFeatures.nineActionsDesc') },
-    { img: '/assets/images/piont/3.png', title: t('addFeatures.customize'), desc: t('addFeatures.customizeDesc') },
-    { img: '/assets/images/piont/4.png', title: t('addFeatures.dataSafe'), desc: t('addFeatures.dataSafeDesc') },
-    { img: '/assets/images/piont/5.png', title: t('addFeatures.multiPanel'), desc: t('addFeatures.multiPanelDesc') },
-    { img: '/assets/images/piont/6.png', title: t('addFeatures.execLog'), desc: t('addFeatures.execLogDesc') },
+    { img: withBase('/assets/images/piont/1.png'), title: t('addFeatures.migrate'), desc: t('addFeatures.migrateDesc') },
+    { img: withBase('/assets/images/piont/2.png'), title: t('addFeatures.nineActions'), desc: t('addFeatures.nineActionsDesc') },
+    { img: withBase('/assets/images/piont/3.png'), title: t('addFeatures.customize'), desc: t('addFeatures.customizeDesc') },
+    { img: withBase('/assets/images/piont/4.png'), title: t('addFeatures.dataSafe'), desc: t('addFeatures.dataSafeDesc') },
+    { img: withBase('/assets/images/piont/5.png'), title: t('addFeatures.multiPanel'), desc: t('addFeatures.multiPanelDesc') },
+    { img: withBase('/assets/images/piont/6.png'), title: t('addFeatures.execLog'), desc: t('addFeatures.execLogDesc') },
   ]
 }
 
@@ -488,7 +490,7 @@ onMounted(async () => {
       sections.forEach((sec: any) => {
         const revealElements = sec.querySelectorAll('.reveal-up')
         if (revealElements.length === 0) return
-        
+
         const tl = gsap.timeline({
           paused: true,
           scrollTrigger: {
@@ -566,15 +568,15 @@ onUnmounted(() => {
     <!-- Header -->
     <header id="main-header" ref="mainHeader">
       <!-- Logo -->
-      <a id="header-logo" href="/">
-        <img class="logo-dark" src="/assets/logo/logo_animated.svg" alt="logo" @mouseenter="replayLogo" />
-        <img class="logo-light" src="/assets/logo/logo_animated-light.svg" alt="logo" @mouseenter="replayLogo" />
-        <span>KKBAR</span>
+      <a id="header-logo" :href="withBase('/')">
+        <img class="logo-dark" :src="withBase('/assets/logo/ock-dark.svg')" alt="logo" @mouseenter="replayLogo" />
+        <img class="logo-light" :src="withBase('/assets/logo/ock-light.svg')" alt="logo" @mouseenter="replayLogo" />
+        <span>{{ brand.displayName }}</span>
       </a>
 
       <!-- Desktop Nav -->
       <nav id="header-nav">
-        <a class="header-link" href="/guides/01-introduction/">{{ t('nav.docs') }}</a>
+        <a class="header-link" :href="withBase('/guides/01-introduction/')">{{ t('nav.docs') }}</a>
         <a class="header-link" href="#dashboard-container">{{ t('nav.demo') }}</a>
         <a class="header-link" href="#why-kkbar">{{ t('nav.problem') }}</a>
         <a class="header-link" href="#additional-features">{{ t('nav.features') }}</a>
@@ -609,7 +611,7 @@ onUnmounted(() => {
     <Transition name="drawer-slide">
       <div v-if="!isHeaderCollapsed" id="mobile-drawer">
         <nav id="drawer-nav">
-          <a class="drawer-link" href="/guides/01-introduction/" @click="isHeaderCollapsed = true">
+          <a class="drawer-link" :href="withBase('/guides/01-introduction/')" @click="isHeaderCollapsed = true">
             <i class="bi bi-book"></i><span>{{ t('drawer.docs') }}</span>
           </a>
           <a class="drawer-link" href="#dashboard-container" @click="isHeaderCollapsed = true">
@@ -725,40 +727,40 @@ onUnmounted(() => {
         <div class="carousel lg:w-place-content-center tw-mt-10 tw-flex tw-w-full">
           <template v-for="n in 2" :key="n">
             <a href="https://developer.adobe.com/photoshop/uxp/2022/" target="_blank" rel="noopener" class="carousel-img" :title="t('techStack.cep')" style="display:inline-flex!important;align-items:center;gap:4px">
-              <img src="/assets/images/brand-logos/adobe.svg" alt="CEP" /><span class="tw-text-xs tw-font-medium">CEP</span>
+              <img :src="withBase('/assets/images/brand-logos/adobe.svg')" alt="CEP" /><span class="tw-text-xs tw-font-medium">CEP</span>
             </a>
             <a href="https://vuejs.org/" target="_blank" rel="noopener" class="carousel-img" :title="t('techStack.vue')" style="display:inline-flex!important;align-items:center;gap:4px">
-              <img src="/assets/images/brand-logos/vue.svg" alt="Vue 3" /><span class="tw-text-xs tw-font-medium">Vue 3</span>
+              <img :src="withBase('/assets/images/brand-logos/vue.svg')" alt="Vue 3" /><span class="tw-text-xs tw-font-medium">Vue 3</span>
             </a>
             <a href="https://pinia.vuejs.org/" target="_blank" rel="noopener" class="carousel-img" :title="t('techStack.pinia')" style="display:inline-flex!important;align-items:center;gap:4px">
-              <img src="/assets/images/brand-logos/pinia.svg" alt="Pinia" /><span class="tw-text-xs tw-font-medium">Pinia</span>
+              <img :src="withBase('/assets/images/brand-logos/pinia.svg')" alt="Pinia" /><span class="tw-text-xs tw-font-medium">Pinia</span>
             </a>
             <a href="https://vitejs.dev/" target="_blank" rel="noopener" class="carousel-img" :title="t('techStack.vite')" style="display:inline-flex!important;align-items:center;gap:4px">
-              <img src="/assets/images/brand-logos/vite.svg" alt="Vite" /><span class="tw-text-xs tw-font-medium">Vite</span>
+              <img :src="withBase('/assets/images/brand-logos/vite.svg')" alt="Vite" /><span class="tw-text-xs tw-font-medium">Vite</span>
             </a>
             <a href="https://github.com/hyperbrew/bolt-cep" target="_blank" rel="noopener" class="carousel-img" :title="t('techStack.bolt')" style="display:inline-flex!important;align-items:center;gap:4px">
-              <img src="/assets/images/brand-logos/bolt.svg" alt="Bolt CEP" /><span class="tw-text-xs tw-font-medium">Bolt CEP</span>
+              <img :src="withBase('/assets/images/brand-logos/bolt.svg')" alt="Bolt CEP" /><span class="tw-text-xs tw-font-medium">Bolt CEP</span>
             </a>
             <a href="https://fontawesome.com" target="_blank" rel="noopener" class="carousel-img" :title="t('techStack.fontawesome')" style="display:inline-flex!important;align-items:center;gap:4px">
-              <img src="/assets/images/brand-logos/fontawesome.svg" alt="FontAwesome" /><span class="tw-text-xs tw-font-medium">FontAwesome</span>
+              <img :src="withBase('/assets/images/brand-logos/fontawesome.svg')" alt="FontAwesome" /><span class="tw-text-xs tw-font-medium">FontAwesome</span>
             </a>
             <a href="https://icons.getbootstrap.com" target="_blank" rel="noopener" class="carousel-img" :title="t('techStack.bootstrap')" style="display:inline-flex!important;align-items:center;gap:4px">
-              <img src="/assets/images/brand-logos/bootstrap-icons.svg" alt="Bootstrap Icons" /><span class="tw-text-xs tw-font-medium">Bootstrap Icons</span>
+              <img :src="withBase('/assets/images/brand-logos/bootstrap-icons.svg')" alt="Bootstrap Icons" /><span class="tw-text-xs tw-font-medium">Bootstrap Icons</span>
             </a>
             <a href="https://github.com/catdad/canvas-confetti" target="_blank" rel="noopener" class="carousel-img" :title="t('techStack.canvas')" style="display:inline-flex!important;align-items:center;gap:4px">
-              <img src="/assets/images/brand-logos/canvas-confetti.svg" alt="Canvas Confetti" /><span class="tw-text-xs tw-font-medium">Canvas Confetti</span>
+              <img :src="withBase('/assets/images/brand-logos/canvas-confetti.svg')" alt="Canvas Confetti" /><span class="tw-text-xs tw-font-medium">Canvas Confetti</span>
             </a>
             <a href="https://interactjs.io/" target="_blank" rel="noopener" class="carousel-img" :title="t('techStack.interact')" style="display:inline-flex!important;align-items:center;gap:4px">
-              <img src="/assets/images/brand-logos/interactjs.svg" alt="Interact.js" /><span class="tw-text-xs tw-font-medium">Interact.js</span>
+              <img :src="withBase('/assets/images/brand-logos/interactjs.svg')" alt="Interact.js" /><span class="tw-text-xs tw-font-medium">Interact.js</span>
             </a>
             <a href="https://stuk.github.io/jszip/" target="_blank" rel="noopener" class="carousel-img" :title="t('techStack.jszip')" style="display:inline-flex!important;align-items:center;gap:4px">
-              <img src="/assets/images/brand-logos/jszip.svg" alt="JSZip" /><span class="tw-text-xs tw-font-medium">JSZip</span>
+              <img :src="withBase('/assets/images/brand-logos/jszip.svg')" alt="JSZip" /><span class="tw-text-xs tw-font-medium">JSZip</span>
             </a>
             <a href="https://github.com/ai/nanoid" target="_blank" rel="noopener" class="carousel-img" :title="t('techStack.nanoid')" style="display:inline-flex!important;align-items:center;gap:4px">
-              <img src="/assets/images/brand-logos/nanoid.svg" alt="Nano ID" /><span class="tw-text-xs tw-font-medium">Nano ID</span>
+              <img :src="withBase('/assets/images/brand-logos/nanoid.svg')" alt="Nano ID" /><span class="tw-text-xs tw-font-medium">Nano ID</span>
             </a>
             <a href="https://sortablejs.github.io/Sortable/" target="_blank" rel="noopener" class="carousel-img" :title="t('techStack.sortable')" style="display:inline-flex!important;align-items:center;gap:4px">
-              <img src="/assets/images/brand-logos/sortablejs.svg" alt="Sortable.js" /><span class="tw-text-xs tw-font-medium">Sortable.js</span>
+              <img :src="withBase('/assets/images/brand-logos/sortablejs.svg')" alt="Sortable.js" /><span class="tw-text-xs tw-font-medium">Sortable.js</span>
             </a>
           </template>
         </div>
@@ -928,7 +930,7 @@ onUnmounted(() => {
               <li class="pricing-card__feature"><i class="bi bi-check-circle-fill pricing-card__check"></i><span>{{ t('pricing.cloudSync') }}</span></li>
               <li class="pricing-card__feature"><i class="bi bi-check-circle-fill pricing-card__check"></i><span>{{ t('pricing.techSupport') }}</span></li>
             </ul>
-            <a href="/guides/04-free-vs-pro.html#第二步-选择支持方式" class="pricing-card__cta pricing-card__cta--primary">{{ t('pricing.supportNow') }} <i class="bi bi-arrow-right"></i></a>
+            <a :href="withBase('/guides/04-free-vs-pro.html#第二步-选择支持方式')" class="pricing-card__cta pricing-card__cta--primary">{{ t('pricing.supportNow') }} <i class="bi bi-arrow-right"></i></a>
           </div>
         </div>
       </div>
@@ -958,8 +960,8 @@ onUnmounted(() => {
       <div class="tw-flex max-md:tw-flex-col max-md:tw-gap-6 tw-gap-3 tw-w-full tw-place-content-around">
           <div class="tw-flex tw-h-full tw-w-[250px] tw-flex-col tw-place-items-center tw-gap-4 max-md:tw-w-full">
             <a href="javascript:void(0)" class="tw-w-full tw-place-items-center tw-flex tw-flex-col tw-gap-2">
-              <span class="tw-text-4xl tw-font-bold tw-tracking-tight">KKBAR</span>
-              <span class="tw-text-xs tw-opacity-70">CEP toolbar for After Effects</span>
+              <span class="tw-text-4xl tw-font-bold tw-tracking-tight">{{ brand.displayName }}</span>
+              <span class="tw-text-xs tw-opacity-70">{{ brand.tagline }} · CEP toolbar for After Effects</span>
             </a>
             <div class="tw-flex tw-gap-4 tw-text-lg tw-mt-2">
               <a href="https://github.com/yancongya" aria-label="Github" class="tw-w-6 tw-h-6"><img src="./assets/github.svg" class="tw-w-full tw-h-full footer-icon-invert" alt="Github" /></a>
@@ -969,8 +971,8 @@ onUnmounted(() => {
               <a href="javascript:void(0)" aria-label="Email" @click="copyNewEmail" title="admin@itycon.cn"><i class="bi bi-envelope-fill"></i></a>
             </div>
             <div class="footer-legal-links">
-              <a href="/legal/隐私协议">{{ t('footer.privacy') }}</a>
-              <a href="/legal/用户须知许可协议">{{ t('footer.license') }}</a>
+              <a :href="withBase('/legal/隐私协议')">{{ t('footer.privacy') }}</a>
+              <a :href="withBase('/legal/用户须知许可协议')">{{ t('footer.license') }}</a>
             </div>
           </div>
           <div class="tw-flex max-md:tw-grid max-md:tw-grid-cols-2 tw-flex-wrap tw-gap-6 tw-h-full tw-w-full tw-justify-around">

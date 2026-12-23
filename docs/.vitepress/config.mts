@@ -1,16 +1,20 @@
 import { defineConfig } from 'vitepress'
+import brand from './brand.json'
 
-const base = process.env.GITHUB_ACTIONS ? '/kkbar_doc/' : '/'
+// Vercel serves at /; GitHub Pages uses the actual repository path.
+const repositoryName = process.env.GITHUB_REPOSITORY?.split('/')[1]
+const base = process.env.SITE_BASE || (process.env.GITHUB_ACTIONS ? `/${repositoryName || 'kkbar_doc'}/` : '/')
+if (!/^\/(?:[A-Za-z0-9._-]+\/)*$/.test(base)) throw new Error('Invalid SITE_BASE: ' + base)
 
 export default defineConfig({
-  title: 'Kkbar',
+  title: brand.displayName,
   description: 'Adobe After Effects 快捷工具栏',
   lang: 'zh-CN',
   base,
   appearance: 'dark',
 
   head: [
-    ['link', { rel: 'icon', href: '/assets/logo/logo-favicon.svg' }],
+    ['link', { rel: 'icon', href: base + 'assets/logo/ock-favicon.svg' }],
     ['link', {
       rel: 'stylesheet',
       href: 'https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css',
@@ -105,7 +109,7 @@ export default defineConfig({
 
     footer: {
       message: 'Released under the MIT License.',
-      copyright: 'Copyright © 2023-2025 Kkbar',
+      copyright: 'Copyright © 2023-2026 ' + brand.displayName,
     },
   },
 })

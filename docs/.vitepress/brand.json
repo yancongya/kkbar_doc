@@ -1,0 +1,10 @@
+{
+  "displayName": "OCK",
+  "tagline": "One Click is OK",
+  "cepBundleId": "com.OCK.cep",
+  "packExtension": ".ock",
+  "databaseArchiveExtension": ".ODB",
+  "databaseDirectory": "OCKDB",
+  "docsRepository": "yancongya/kkbar_doc",
+  "website": "https://kkbar.itycon.cn"
+}

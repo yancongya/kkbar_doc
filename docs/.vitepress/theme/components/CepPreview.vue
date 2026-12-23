@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import brand from "../../brand.json"
 import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from '../i18n'
 
@@ -468,7 +469,7 @@ onUnmounted(() => {
                   <span class="cep-about-logo__text">K</span>
                 </div>
                 <div class="cep-about-title">
-                  <h2>KKBAR</h2>
+                  <h2>{{ brand.displayName }}</h2>
                   <span class="cep-about-subtitle">CEP toolbar for After Effects</span>
                 </div>
               </div>

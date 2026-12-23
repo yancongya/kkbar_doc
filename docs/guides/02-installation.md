@@ -14,19 +14,25 @@
 
 ## 安装方式
 
+:::warning 品牌迁移说明
+OCK 是 Kkbar 新品牌。当前公开下载仍是原兼容版；只有 OCK 正式发行包才应使用 `com.OCK.cep` 安装。不同 ID 不能与旧扩展并行使用同一数据目录。Windows 本机迁移已测试，macOS 正式升级流程仍待验收。
+:::
+
+从[官方下载页](https://kkbar.itycon.cn/#download)获取安装包。也可以直接下载[完整安装包（ZIP）](https://kkbar.itycon.cn/release/kkbar-full.zip)，其中包含签名安装包和手动部署包。
+
 :::code-group
 
 ```bash
-1. 下载 Kkbar 安装包（[点击下载 .zxp 文件](#)）
-2. 使用 ZXP Installer 或 Anastasiy Extension Manager 打开 .zxp 文件
+1. 下载并解压完整安装包
+2. 使用 ZXP Installer 打开其中的 `com.Kkbar.cep.zxp`
 3. 完成安装后重启 Adobe After Effects
 4. 在菜单栏选择 窗口 > 扩展 > Kkbar
 ```
 
 ```bash
-1. 下载 Kkbar 压缩包（[点击下载 .zip 文件](#)）
-2. 解压得到 Kkbar 文件夹
-3. 将文件夹复制到 CEP 扩展目录（见下方说明）
+1. 下载 [CEP 手动部署包](https://kkbar.itycon.cn/release/latest.zip)
+2. 将压缩包内容解压到名为 `com.Kkbar.cep` 的文件夹
+3. 将该文件夹复制到 CEP 扩展目录（见下方说明）
 4. 重启 Adobe After Effects
 5. 在菜单栏选择 窗口 > 扩展 > Kkbar
 ```
@@ -42,10 +48,7 @@
 
 ## 首次启动
 
-首次启动 Kkbar 时，面板会在默认路径创建 `KkbarDB` 文件夹用于存储数据：
-
-- **Windows**：`%APPDATA%\KkbarDB`
-- **macOS**：`~/Library/Application Support/KkbarDB`
+旧版 Kkbar 首次启动时会创建 `KkbarDB`；OCK 正式新装默认使用 `OCKDB`，旧库可按迁移说明保留和迁入。实际路径由 After Effects 与当前系统用户决定，可在 **设置 > 数据库** 查看或更改。
 
 初始状态下没有任何按钮和分类，需要手动创建。
 

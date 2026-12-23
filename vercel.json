@@ -1,6 +1,13 @@
 {
-  "buildCommand": "yarn docs:build",
+  "buildCommand": "yarn docs:build:vercel",
   "outputDirectory": "docs/.vitepress/dist",
   "framework": "vitepress",
-  "installCommand": "yarn install --frozen-lockfile"
+  "installCommand": "yarn install --frozen-lockfile",
+  "redirects": [
+    {
+      "source": "/release/kkbar-full.zip",
+      "destination": "https://media.githubusercontent.com/media/yancongya/kkbar_doc/37cf2b320b0c8ba4b96321628e012715484ba703/docs/public/release/kkbar-full.zip",
+      "permanent": false
+    }
+  ]
 }

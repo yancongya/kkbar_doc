@@ -1,3 +1,4 @@
+import brand from '../../brand.json'
 export default {
   nav: {
     docs: 'Docs',
@@ -13,15 +14,15 @@ export default {
   drawer: {
     docs: 'Docs',
     mockPanel: 'Mock Panel',
-    why: 'Why Kkbar',
+    why: `Why ${brand.displayName}`,
     features: 'Features',
     workflow: 'Workflow',
     featuresAlt: 'Features',
     pricing: 'Pricing',
   },
   hero: {
-    title: 'Let Tools Be Tools',
-    desc: 'Switching windows for the 37th time to find a script? Kkbar pins common operations to one panel — one-click trigger, one-stop solution for all your workflow needs.',
+    title: brand.tagline,
+    desc: `Switching windows for the 37th time to find a script? ${brand.displayName} pins common operations to one panel — one-click trigger, one-stop solution for all your workflow needs.`,
     watchVideo: 'Watch Video',
     getStarted: 'Get Started',
   },
@@ -41,7 +42,7 @@ export default {
     sortable: 'Drag-sort library — supports list and grid sorting',
   },
   addFeatures: {
-    title: 'Kkbar Extended Features',
+    title: `${brand.displayName} Extended Features`,
     migrate: 'Seamless Migration',
     migrateDesc: 'One-click import KBar config, most features auto-migrate, zero-cost onboarding for existing users.',
     nineActions: 'Nine Actions',
@@ -128,11 +129,11 @@ export default {
   },
   faq: {
     title: 'Frequently Asked Questions',
-    q1: 'Why was Kkbar developed?',
+    q1: `Why was ${brand.displayName} developed?`,
     a1: "Kbar is the AE extension I use most, but the original had room for improvement in features and UX. So I forked it and added cloud backup, clipboard management, multi-panel layouts, etc., shaping it into what I wanted.",
     q2: "What's the difference from the original Kbar?",
     a2: "Added clipboard management, quick asset import, Gist cloud backup, multi-panel layouts, shortcut triggers. In short: what the original can do, I can do; what the original can't, I can too.",
-    q3: 'Is Kkbar free?',
+    q3: `Is ${brand.displayName} free?`,
     a3: "Core features are completely free! All 9 action types, custom toolbar, config import/export are usable. The paid version just removes popup ads, adds cloud sync and priority support — a cup of milk tea for lifetime use.",
     q4: 'Will it be open-sourced?',
     a4: "I've invested significant time and effort into this project; if it can break even in the future, I'll consider open-sourcing it. For now, I'm focused on making the features great.",
@@ -156,7 +157,7 @@ export default {
     scanSupport: 'Scan to Support',
     alipay: 'Alipay',
     wechat: 'WeChat',
-    copyright: 'Copyright © 2023-2026 Kkbar. All rights reserved.',
+    copyright: `Copyright © 2023-2026 ${brand.displayName}. All rights reserved.`,
     author: 'Chimney Duck — An animator',
   },
   toast: {
@@ -167,7 +168,12 @@ export default {
     alt: 'Fullscreen image',
   },
   download: {
-    title: 'Download Kkbar',
+    currentRelease: 'Current OCK release',
+    fullPackage: 'Full installation package',
+    signedPackage: 'Signed ZXP',
+    manualPackage: 'Manual installation ZIP',
+    legacyNotice: "OCK is in migration testing. Current public packages are legacy releases.",
+    title: `Download ${brand.displayName}`,
     desc: 'AE toolbar extension — nine action types, ditch the window switching',
     cloudDrive: 'Cloud Drive',
     github: 'GitHub',
@@ -181,7 +187,7 @@ export default {
     installSteps: 'Installation Steps',
     step1: 'Download the .zxp file',
     step2: 'Install using ZXP Installer',
-    step3: 'In AE: Window > Extensions > Kkbar',
+    step3: `In AE: Window > Extensions > ${brand.displayName}`,
     viewGuide: 'View detailed installation guide',
   },
   changelog: {
@@ -232,7 +238,7 @@ export default {
       uisettings: 'UI Settings',
     },
     window: {
-      title: 'Kkbar Main Panel',
+      title: `${brand.displayName} Main Panel`,
       collapseExpand: 'Expand sidebar',
       collapseCollapse: 'Collapse sidebar',
     },
@@ -313,7 +319,7 @@ export default {
       ],
     },
     guide: {
-      panel: { title: 'Panel Mode', desc: 'Kkbar works as a standalone panel embedded in the Adobe software sidebar. Click a button to execute its function.', hint: 'Click anywhere to start', tags: ['Click to execute', 'Category management', 'Custom layout'] },
+      panel: { title: 'Panel Mode', desc: `${brand.displayName} works as a standalone panel embedded in the Adobe software sidebar. Click a button to execute its function.`, hint: 'Click anywhere to start', tags: ['Click to execute', 'Category management', 'Custom layout'] },
       hotkey: { title: 'Hotkey Trigger Mode', desc: 'Hold Ctrl / Shift / Alt to switch each button to its alternate function — one button can carry up to 4 actions.', hint: 'Click anywhere to start', tags: ['Ctrl', 'Shift', 'Alt', 'Combos'] },
       longpress: { title: 'Long Press Menu Mode', desc: 'Long-press any button to reveal an extended menu. Supports both popup panel and ring-style interaction.', hint: 'Click anywhere to start', tags: ['Long press', 'Popup mode', 'Ring mode'] },
       uisettings: { title: 'UI Customization', desc: 'Freely adjust icon size, spacing, and view mode to create your own workflow layout.', hint: 'Click anywhere to start', tags: ['Icon size', 'Spacing', 'Grid/List'] },
