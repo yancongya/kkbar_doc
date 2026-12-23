@@ -18,7 +18,7 @@
 OCK 是 Kkbar 新品牌。当前公开下载仍是原兼容版；只有 OCK 正式发行包才应使用 `com.OCK.cep` 安装。不同 ID 不能与旧扩展并行使用同一数据目录。Windows 本机迁移已测试，macOS 正式升级流程仍待验收。
 :::
 
-从[官方下载页](https://kkbar.itycon.cn/#download)获取安装包。也可以直接下载[完整安装包（ZIP）](https://kkbar.itycon.cn/release/kkbar-full.zip)，其中包含签名安装包和手动部署包。
+从[官方下载页](https://ock.itycon.cn/#download)获取安装包。也可以直接下载[完整安装包（ZIP）](https://ock.itycon.cn/release/kkbar-full.zip)，其中包含签名安装包和手动部署包。
 
 :::code-group
 
@@ -30,7 +30,7 @@ OCK 是 Kkbar 新品牌。当前公开下载仍是原兼容版；只有 OCK 正�
 ```
 
 ```bash
-1. 下载 [CEP 手动部署包](https://kkbar.itycon.cn/release/latest.zip)
+1. 下载 [CEP 手动部署包](https://ock.itycon.cn/release/latest.zip)
 2. 将压缩包内容解压到名为 `com.Kkbar.cep` 的文件夹
 3. 将该文件夹复制到 CEP 扩展目录（见下方说明）
 4. 重启 Adobe After Effects
