@@ -12,15 +12,15 @@
 3. 选择动作类型为 **代码片段**
 4. 在代码编辑器中输入 ExtendScript 代码
 5. 点击"运行 Scriptlet"按钮测试效果
-6. 点击左上角保存并关闭设置面板
+6. 在动作编辑器底部点击「确定」保存动作；设置窗可直接关闭，无需额外保存
 
 ## 核心特点
 
 - **即写即执行**：无需创建外部文件，直接在配置面板输入代码即可运行
-- **完整的 ExtendScript 能力**：可以调用 AE 的所有脚本 API（`app`、`File`、`Folder` 等）
+- **完整的 ExtendScript 能力**：可调用当前宿主的 ExtendScript API（`app`、`File`、`Folder` 等）；PS 候选版需要 PS 脚本
 - **代码编辑器**：使用 `CodeEditor` 组件，支持语法高亮、自动补全和操作按钮
 - **详细错误报告**：执行失败时显示错误类型、行号和详细消息
-- **UndoGroup 支持**：自动包裹在 `app.beginUndoGroup` 中，支持 AE 撤销操作
+- **UndoGroup 支持**：AE 依据 Undo 配置分组；PS 候选不使用 AE Undo 包装
 
 ## 代码框通用功能
 

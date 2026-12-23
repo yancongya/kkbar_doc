@@ -5,11 +5,11 @@
 ### Windows
 
 1. 打开注册表编辑器（运行 `regedit`）
-2. 导航到 `HKEY_CURRENT_USER\Software\Adobe\CSXS.N`，将 `N` 替换为该 AE 安装使用的 CEP Runtime 版本号
+2. 导航到 `HKEY_CURRENT_USER\Software\Adobe\CSXS.N`，将 `N` 替换为当前宿主安装使用的 CEP Runtime 版本号
 3. 新建字符串值，名称为 `PlayerDebugMode`，值为 `1`
-4. 重启 Adobe After Effects
+4. 重启对应 Adobe 宿主
 
-> 不要按 AE 年份自行递增 CSXS 版本。可查看仓库随包提供的 `public/pkg/安装方法.txt` 中已核实的版本提示；其他 AE/CEP 组合请以实际安装的 CEP Runtime 为准。
+> 不要按 Adobe 应用的年份自行递增 CSXS 版本。可查看仓库随包提供的 `public/pkg/安装方法.txt` 中已核实的版本提示；其他 AE/CEP 组合请以实际安装的 CEP Runtime 为准。
 
 ### macOS
 
@@ -18,8 +18,8 @@
    ```bash
    defaults write com.adobe.CSXS.N PlayerDebugMode -string "1"
    ```
-   执行前将 `N` 替换为该 AE 安装使用的 CEP Runtime（CSXS）版本号。
-3. 重启 Adobe After Effects
+   执行前将 `N` 替换为当前宿主安装使用的 CEP Runtime（CSXS）版本号。
+3. 重启对应 Adobe 宿主
 
 ---
 

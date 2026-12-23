@@ -48,6 +48,7 @@ export default defineConfig({
           { text: '简介', link: '/guides/01-introduction/' },
           { text: '安装', link: '/guides/02-installation/' },
           { text: '快速上手', link: '/guides/03-quickstart/' },
+          { text: 'AE / PS 双宿主（候选）', link: '/guides/05-hosts/' },
           { text: '免费版与付费版', link: '/guides/04-free-vs-pro/' },
         ],
       },

@@ -1,6 +1,6 @@
 # Bootstrap Icons
 
-OCK 集成了 Bootstrap Icons 1.11.3，提供 2,050 个图标供选择。
+旧配置使用 Bootstrap Icons 1.11.3（2,050 个条目）。新版候选保留旧 BI 字体与引用，不再默认展示 BI 来源，新选择使用 FA、Line MD 或彩色图标库。以下为旧版操作步骤。
 
 ## 使用方法
 

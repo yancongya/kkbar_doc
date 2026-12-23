@@ -1,6 +1,8 @@
 # 01. API 总览
 
-本页用于说明 Kkbar 前端面板和 ExtendScript 宿主之间的通信方式，以及动作执行接口的基本约定。
+本页用于说明 OCK 前端面板和 ExtendScript 宿主之间的通信方式，以及动作执行接口的基本约定。
+
+本页描述产品内部实现，不是公开 CLI/API。Agent 使用安装包内的 `agent/GUIDE.md` 和原 CLI 配置入口。执行需真实宿主及现有工具。双宿主候选能力见 [宿主支持](/guides/05-hosts)。
 
 ## 1. 前端调用宿主
 
@@ -10,6 +12,7 @@
 import { evalTS } from "../lib/utils/bolt";
 
 await evalTS("runScriptFile", filePath);
+// 预设、效果、表达式仅适用于 AE。
 await evalTS("applyPreset", filePath);
 await evalTS("applyEffect", matchName);
 await evalTS("applyExpression", code);

@@ -15,6 +15,7 @@ hero:
 
 ## 常用入口
 
+- [AE / Photoshop 双宿主（候选版）](/guides/05-hosts)：兼容范围、出厂预设、数据与 Agent 工作流；尚未正式发布
 - [项目简介](/guides/01-introduction)：了解 OCK 的定位、功能边界和适用场景
 - [安装指南](/guides/02-installation)：本地调试、安装与首次运行
 - [动作系统](/features/02-actions)：按钮动作类型与执行模型

@@ -1,15 +1,15 @@
 # 00. 开发总览
 
-本页用于快速了解 Kkbar 的开发结构、启动方式和文档维护规则。
+本页用于快速了解 OCK 的开发结构、启动方式和文档维护规则。
 
 ## 1. 项目结构
 
-Kkbar 分为两个主要运行层：
+OCK 分为两个主要运行层：
 
 - 前端层：Vue 3 + Pinia + Vite，位于 `src/js/main/`
-- 宿主层：ExtendScript，位于 `src/jsx/`
+- 宿主层：ExtendScript，位于 `src/jsx/`；AE/PS 候选按真实宿主选用适配器
 
-文档站本身位于 `kkbar_doc/docs/`，使用 VitePress 自定义主题展示首页、文档页和落地页。
+文档站位于独立网站仓库的 `docs/`（产品 checkout 内为 `website/docs/`），使用 VitePress 自定义主题展示首页、文档页和落地页。
 
 ## 2. 常用命令
 
@@ -28,7 +28,7 @@ Kkbar 分为两个主要运行层：
 3. `docs/features/02-actions.md`
 4. `docs/settings/02-db-settings.md`
 5. `docs/settings/03-cloud-backup.md`
-6. `docs/frontend-ui/01-系统概述.md`
+6. `docs/frontend-ui/README.md`
 
 ## 4. 维护原则
 
